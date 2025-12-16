@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Волшебные новогодние поздравления</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',Tahoma,Verdana,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:url('images/fon.png') no-repeat center center;
+    background-size:cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    color:#fff;
+    overflow:hidden;
+}
+
+.container {
+    max-width: 900px;
+    width: 100%;
+    /* min-height: 600px; — УБЕРИТЕ ЭТУ СТРОКУ */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+    z-index: 10;
+    padding-top: 30px; /* Отступ сверху — можно увеличить до 100px или 120px */
+    padding-bottom: 30px; /* Отступ снизу — должен быть равен отступу сверху */
+}
+
+.header,.footer {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    opacity: 0;
+    animation: fadeInUp .8s forwards;
+    color: #333333; /* Черно-серый текст */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    /* margin-bottom: 100px; — УБЕРИТЕ ЭТУ СТРОКУ */
+}
+
+.greeting-box {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: .5s;
+    background: rgba(255, 255, 255, 0.25); /* Немного темнее для контраста */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.4); /* Более яркая граница */
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.3);
+    color: #FFFFFF; /* Основной цвет текста */
+}
+
+.greeting-box.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.greeting-text {
+    font-size: 1.9rem;
+    line-height: 1.6;
+    color: #FFFFFF; /* Белый текст */
+    text-shadow: 
+        -1px -1px 0 #1a5fb4,
+        1px -1px 0 #1a5fb4,
+        -1px 1px 0 #1a5fb4,
+        1px 1px 0 #1a5fb4;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+/* Добавляем недостающие стили */
+
+h1 {
+    font-size: 3.5rem;
+    color: #1a5fb4; /* Синий цвет, как на кнопке */
+    text-shadow: 
+        0 0 8px rgba(255, 255, 255, 0.5), /* Белое свечение для контраста */
+        0 0 15px rgba(26, 95, 180, 0.7); /* Синее свечение */
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #333333; /* Темно-серый */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); /* Легкая тень */
+    margin-top: 15px;
+}
+
+.button-container{
+    opacity:0;
+    animation:fadeIn .8s .3s forwards;
+}
+
+.generate-btn {
+    padding: 18px 40px;
+    font-size: 1.6rem;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(230, 240, 255, 0.95)); /* Меньше прозрачности */
+    color: #1a5fb4;
+    font-weight: bold; /* Добавить жирность */
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4); /* Усилить тень */
+    transition: .3s;
+    border: 2px solid rgba(255, 255, 255, 0.8); /* Более яркая граница */
+}
+
+.generate-btn:hover{
+    transform:translateY(-4px);
+}
+.greeting-emoji{
+    font-size:2.8rem;
+    animation:bounce 2s infinite;
+}
+
+#effects-layer{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+}
+.emoji-left,.emoji-right{
+    font-size:3rem;
+    animation:pulse 2s infinite;
+}
+.confetti{
+    position:absolute;
+    border-radius:50%;
+    will-change:transform,opacity;
+}
+
+.snowflake{
+    position:absolute;
+    font-size:22px;
+    will-change:transform;
+}
+
+@keyframes fadeIn{to{opacity:1}}
+@keyframes fadeInUp{to{opacity:1;transform:none}}
+@keyframes pulse{50%{transform:scale(1.2)}}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+@keyframes fall{to{transform:translate3d(0,110vh,0) rotate(360deg);opacity:0}}
+</style>
+</head>
+
+<body>
+
+<div id="effects-layer"></div>
+
+<div class="container">
+    <div class="header">
+        <h1>
+            <span class="emoji-left">🎄</span>
+            Волшебные поздравления
+            <span class="emoji-right">🎅</span>
+        </h1>
+        <p class="subtitle">Нажмите кнопку для волшебного поздравления!</p>
+    </div>
+
+    <div class="button-container">
+        <button id="generateBtn" class="generate-btn">🎁 Получить поздравление ✨</button>
+    </div>
+
+    <div class="greeting-container">
+        <div id="greetingBox" class="greeting-box"></div>
+    </div>
+
+    <div class="footer">Создано с ❤️ для праздничного настроения</div>
+</div>
+
+<audio id="backgroundMusic" loop preload="auto">
+    <source src="muz.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const greetings=[
+    "Пусть Новый год принесёт радость, тепло и уют!",
+    "Желаем счастья, здоровья и исполнения желаний!",
+    "Пусть каждый день нового года будет светлым!",
+    "Удачи, улыбок и добрых чудес!",
+    "Пусть мечты сбываются легко и красиво!"
+];
+
+const btn=document.getElementById('generateBtn');
+const box=document.getElementById('greetingBox');
+const effects=document.getElementById('effects-layer');
+const music=document.getElementById('backgroundMusic');
+
+let snowStarted=false;
+
+btn.addEventListener('click',()=>{
+    const text=greetings[Math.floor(Math.random()*greetings.length)];
+
+    box.classList.remove('show');
+    setTimeout(()=>{
+        box.innerHTML=
+            `<div class="greeting-text">${text}</div>
+             <div class="greeting-emoji">🎉✨</div>`;
+        box.classList.add('show');
+    },300);
+
+    confetti();
+
+    if(!snowStarted){
+        snow();
+        snowStarted=true;
+    }
+
+    music.play().catch(()=>{});
+});
+
+function confetti(){
+    for(let i=0;i<100;i++){
+        const c=document.createElement('div');
+        c.className='confetti';
+        c.style.left=Math.random()*100+'vw';
+        c.style.top='-10px';
+        const size=6+Math.random()*10;
+        c.style.width=c.style.height=size+'px';
+        c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        c.style.animation=`fall ${2+Math.random()*2}s linear forwards`;
+        effects.appendChild(c);
+        setTimeout(()=>c.remove(),4000);
+    }
+}
+
+function snow(){
+    for(let i=0;i<30;i++){
+        const s=document.createElement('div');
+        s.className='snowflake';
+        s.textContent='❄️';
+        let x=Math.random()*100;
+        let y=Math.random()*100;
+        effects.appendChild(s);
+
+        function move(){
+            y+=0.03;
+            if(y>105)y=-5;
+            s.style.transform=`translate3d(${x}vw,${y}vh,0)`;
+            requestAnimationFrame(move);
+        }
+        move();
+    }
+}
+</script>
+
+</body>
+</html>
